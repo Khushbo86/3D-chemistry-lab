@@ -1,4 +1,18 @@
+import { checkReaction } from "../logic/reactionEngine";
+
 function LabScene({ selectedChemicals }) {
+  const handleMix = () => {
+    const result = checkReaction(selectedChemicals);
+
+    if (result) {
+      alert(
+        `Reaction Occurred!\nProducts: ${result.products.join(", ")}\n${result.description}`
+      );
+    } else {
+      alert("No reaction or invalid combination");
+    }
+  };
+
   return (
     <div style={{
       width: "60%",
@@ -17,6 +31,8 @@ function LabScene({ selectedChemicals }) {
           ))}
         </ul>
       )}
+
+      <button onClick={handleMix}>Mix</button>
     </div>
   );
 }
